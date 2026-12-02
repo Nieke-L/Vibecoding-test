@@ -29,7 +29,10 @@
   <main id="dashboard" class="dashboard hidden">
     <header class="topbar">
       <h1>My Hub</h1>
-      <span id="save-status" class="muted small"></span>
+      <div class="topbar-right">
+        <span id="save-status" class="muted small"></span>
+        <button id="settings-btn" class="btn" title="Settings">⚙ Settings</button>
+      </div>
     </header>
 
     <div class="grid">
@@ -98,6 +101,30 @@
 
     </div>
   </main>
+
+  <div id="settings-panel" class="card settings-panel hidden">
+    <h2>Settings</h2>
+    <label class="switch-row"><input type="checkbox" id="dark-toggle" /> Dark mode</label>
+    <label>Font
+      <select id="font-select">
+        <option value="sans">Sans (default)</option>
+        <option value="serif">Serif</option>
+        <option value="mono">Monospace</option>
+        <option value="cursive">Cursive</option>
+      </select>
+    </label>
+    <label>Background
+      <select id="bg-select">
+        <option value="default">Default</option>
+        <option value="sunset">Sunset</option>
+        <option value="ocean">Ocean</option>
+        <option value="forest">Forest</option>
+        <option value="custom">Custom image…</option>
+      </select>
+    </label>
+    <input type="file" id="bg-file" accept="image/*" class="hidden" />
+    <button id="settings-close" class="btn">Close</button>
+  </div>
 
   <script src="script.js"></script>
 </body>
