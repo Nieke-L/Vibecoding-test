@@ -11,6 +11,76 @@ const CONFIG = {
 
 const SESSION_KEY = "myhub_session";
 
+/* ---------- Appearance settings ---------- */
+const THEME_KEY = "myhub_theme";
+const FONT_STACKS = {
+  sans: '"Segoe UI", system-ui, -apple-system, sans-serif',
+  serif: 'Georgia, "Times New Roman", serif',
+  mono: '"Consolas", "Menlo", monospace',
+  cursive: '"Segoe Script", "Comic Sans MS", cursive'
+};
+const BG_CLASSES = ["bg-sunset", "bg-ocean", "bg-forest", "bg-custom"];
+
+function defaultTheme() {
+  return { dark: false, font: "sans", bg: "default", bgCustom: null };
+}
+
+function loadTheme() {
+  try {
+    return Object.assign(defaultTheme(), JSON.parse(localStorage.getItem(THEME_KEY)) || {});
+  } catch {
+    return defaultTheme();
+  }
+}
+
+function applyTheme(t) {
+  document.body.classList.toggle("dark", !!t.dark);
+  document.body.style.setProperty("--font", FONT_STACKS[t.font] || FONT_STACKS.sans);
+  BG_CLASSES.forEach((c) => document.body.classList.remove(c));
+  document.body.style.backgroundImage = "";
+  if (t.bg === "custom" && t.bgCustom) {
+    document.body.classList.add("bg-custom");
+    document.body.style.backgroundImage = "url(" + t.bgCustom + ")";
+  } else if (t.bg && t.bg !== "default" && t.bg !== "custom") {
+    document.body.classList.add("bg-" + t.bg);
+  }
+}
+
+function saveTheme(t) {
+  localStorage.setItem(THEME_KEY, JSON.stringify(t));
+}
+
+function initSettings() {
+  const t = loadTheme();
+  applyTheme(t);
+  $("dark-toggle").checked = !!t.dark;
+  $("font-select").value = t.font in FONT_STACKS ? t.font : "sans";
+  $("bg-select").value = ["default", "sunset", "ocean", "forest", "custom"].includes(t.bg) ? t.bg : "default";
+  $("settings-btn").addEventListener("click", () => $("settings-panel").classList.toggle("hidden"));
+  $("settings-close").addEventListener("click", () => $("settings-panel").classList.add("hidden"));
+  $("dark-toggle").addEventListener("change", (e) => { t.dark = e.target.checked; applyTheme(t); saveTheme(t); });
+  $("font-select").addEventListener("change", (e) => { t.font = e.target.value; applyTheme(t); saveTheme(t); });
+  $("bg-select").addEventListener("change", (e) => {
+    t.bg = e.target.value;
+    if (t.bg === "custom") $("bg-file").click();
+    applyTheme(t);
+    saveTheme(t);
+  });
+  $("bg-file").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      t.bgCustom = reader.result;
+      t.bg = "custom";
+      $("bg-select").value = "custom";
+      applyTheme(t);
+      saveTheme(t);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 /* ---------- SHA-256 (pure JS, works even from file://) ---------- */
 function sha256(ascii) {
   function rightRotate(value, amount) {
@@ -374,7 +444,7 @@ function drawWheel() {
   });
   ctx.beginPath();
   ctx.arc(0, 0, 145, 0, Math.PI * 2);
-  ctx.strokeStyle = "#1c2333";
+  ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue("--text").trim() || "#1c2333";
   ctx.lineWidth = 3;
   ctx.stroke();
   ctx.beginPath();
@@ -481,6 +551,7 @@ function renderTasks() {
 }
 
 /* ---------- Boot ---------- */
+initSettings();
 const sessionUser = sessionStorage.getItem(SESSION_KEY);
 if (sessionUser) {
   showDashboard(sessionUser);
