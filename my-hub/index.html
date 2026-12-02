@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="login-screen" class="login-screen hidden">
+    <form id="login-form" class="card login-card">
+      <h1>My Hub</h1>
+      <p class="muted">Sign in to access your dashboard</p>
+      <label>
+        Username
+        <input id="login-username" type="text" autocomplete="username" required />
+      </label>
+      <label>
+        Password
+        <input id="login-password" type="password" autocomplete="current-password" required />
+      </label>
+      <p id="login-error" class="error hidden">Wrong username or password.</p>
+      <button type="submit" class="btn primary">Sign in</button>
+      <p class="muted small">Default: <code>admin</code> / <code>changeme</code> — change it in <code>script.js</code>.</p>
+    </form>
+  </div>
+
+  <main id="dashboard" class="dashboard hidden">
+    <header class="topbar">
+      <h1>My Hub</h1>
+      <span id="save-status" class="muted small"></span>
+    </header>
+
+    <div class="grid">
+
+      <section class="card" id="account-card">
+        <h2>Account</h2>
+        <div class="account-row">
+          <div class="avatar" id="avatar">?</div>
+          <div>
+            <strong id="account-username"></strong>
+            <p class="muted small">Data is saved locally in this browser.</p>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="export-btn" class="btn">Export data</button>
+          <button id="import-btn" class="btn">Import data</button>
+          <input id="import-file" type="file" accept="application/json" class="hidden" />
+          <button id="logout-btn" class="btn danger">Log out</button>
+        </div>
+      </section>
+
+      <section class="card" id="timer-card">
+        <h2>Timer</h2>
+        <div class="timer-display" id="timer-display">00:00:00</div>
+        <div class="timer-inputs">
+          <label>H <input id="timer-h" type="number" min="0" max="99" value="0" /></label>
+          <label>M <input id="timer-m" type="number" min="0" max="59" value="5" /></label>
+          <label>S <input id="timer-s" type="number" min="0" max="59" value="0" /></label>
+        </div>
+        <div class="btn-row">
+          <button id="timer-toggle" class="btn primary">Start</button>
+          <button id="timer-reset" class="btn">Reset</button>
+        </div>
+        <p id="timer-status" class="muted small"></p>
+      </section>
+
+      <section class="card" id="wheel-card">
+        <h2>Wheel of Fortune</h2>
+        <div class="wheel-wrap">
+          <canvas id="wheel" width="300" height="300"></canvas>
+          <div class="wheel-pointer"></div>
+        </div>
+        <div class="btn-row">
+          <button id="spin-btn" class="btn primary">Spin</button>
+        </div>
+        <p id="wheel-result" class="wheel-result muted">Press spin!</p>
+        <div class="wheel-editor">
+          <h3>Segments</h3>
+          <ul id="segment-list"></ul>
+          <div class="btn-row">
+            <input id="new-segment" type="text" placeholder="New segment label" maxlength="24" />
+            <button id="add-segment" class="btn">Add</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="tasks-card">
+        <h2>Tasks</h2>
+        <form id="task-form" class="task-form">
+          <input id="task-input" type="text" placeholder="Add a task…" maxlength="120" required />
+          <button type="submit" class="btn primary">Add</button>
+        </form>
+        <p id="task-count" class="muted small"></p>
+        <ul id="task-list"></ul>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
